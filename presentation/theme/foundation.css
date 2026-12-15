@@ -1,0 +1,240 @@
+/* Extracted verbatim declarations from references/upstream/style.C9lN_dtc.css.
+   Website reference; mobile app equivalence is not yet verified. */
+:root {
+  --vi-font-family:"ViSans", "Arial", sans-serif;
+  --vi-font-size:16px;
+  --vi-radius-3xs:2px;
+  --vi-radius-2xs:4px;
+  --vi-radius-xs:8px;
+  --vi-radius-s:12px;
+  --vi-radius-m:16px;
+  --vi-radius-l:20px;
+  --vi-radius-xl:24px;
+  --vi-radius-2xl:28px;
+  --vi-radius-3xl:32px;
+  --vi-color-white:#fff;
+  --vi-color-black:#000;
+  --vi-color-gray-50:#f9fbfd;
+  --vi-color-gray-100:#f2f3f7;
+  --vi-color-gray-200:#eceef4;
+  --vi-color-gray-300:#e0e3eb;
+  --vi-color-gray-400:#cfd1d9;
+  --vi-color-gray-500:#b2b5be;
+  --vi-color-gray-600:#9598a2;
+  --vi-color-gray-700:#787c87;
+  --vi-color-gray-800:#5b5e69;
+  --vi-color-gray-900:#3d414b;
+  --vi-color-gray-1000:#20232d;
+  --vi-color-gray-1100:#171a21;
+  --vi-color-blue-50:#e5f2ff;
+  --vi-color-blue-100:#d0e8ff;
+  --vi-color-blue-200:#a6d3fd;
+  --vi-color-blue-300:#7bbefb;
+  --vi-color-blue-400:#359df3;
+  --vi-color-blue-500:#118aed;
+  --vi-color-blue-600:#0d80de;
+  --vi-color-blue-700:#1171c0;
+  --vi-color-blue-800:#0b5ea2;
+  --vi-color-blue-900:#0a508a;
+  --vi-color-blue-1000:#073a64;
+  --vi-color-green-50:#e3f7ea;
+  --vi-color-green-100:#cfeed7;
+  --vi-color-green-200:#a4dbb0;
+  --vi-color-green-300:#76c88a;
+  --vi-color-green-400:#39ac5e;
+  --vi-color-green-500:#2ea052;
+  --vi-color-green-600:#2c994e;
+  --vi-color-green-700:#278946;
+  --vi-color-green-800:#20713a;
+  --vi-color-green-900:#1b5d30;
+  --vi-color-green-1000:#144524;
+  --vi-color-red-50:#fee;
+  --vi-color-red-100:#fdbcbc;
+  --vi-color-red-200:#f78e8e;
+  --vi-color-red-300:#ed6464;
+  --vi-color-red-400:#e03d3d;
+  --vi-color-red-500:#d60000;
+  --vi-color-red-600:#c70303;
+  --vi-color-red-700:#b40303;
+  --vi-color-red-800:#900a0c;
+  --vi-color-red-900:#6d1115;
+  --vi-color-red-1000:#49181e;
+  --vi-color-brick-50:#fee6e1;
+  --vi-color-brick-100:#fed5cc;
+  --vi-color-brick-200:#fab2a3;
+  --vi-color-brick-300:#f48e7b;
+  --vi-color-brick-400:#ec6851;
+  --vi-color-brick-500:#e6391a;
+  --vi-color-brick-600:#c43117;
+  --vi-color-brick-700:#a32a14;
+  --vi-color-brick-800:#862413;
+  --vi-color-brick-900:#681f12;
+  --vi-color-brick-1000:#491b12;
+  --vi-color-orange-50:#ffebde;
+  --vi-color-orange-100:#ffdeca;
+  --vi-color-orange-200:#ffc4a1;
+  --vi-color-orange-300:#ffaa76;
+  --vi-color-orange-400:#fc8e45;
+  --vi-color-orange-500:#fa6607;
+  --vi-color-orange-600:#e05d06;
+  --vi-color-orange-700:#ac4906;
+  --vi-color-orange-800:#8d3c07;
+  --vi-color-orange-900:#6e3007;
+  --vi-color-orange-1000:#502406;
+  --vi-color-yellow-50:#fff5cc;
+  --vi-color-yellow-100:#fff1bc;
+  --vi-color-yellow-200:#ffea9a;
+  --vi-color-yellow-300:#ffe174;
+  --vi-color-yellow-400:#ffd942;
+  --vi-color-yellow-500:#fc0;
+  --vi-color-yellow-600:#dbaf00;
+  --vi-color-yellow-700:#b38f00;
+  --vi-color-yellow-800:#947600;
+  --vi-color-yellow-900:#755e00;
+  --vi-color-yellow-1000:#574500;
+  --vi-color-beige-50:#f6f1ec;
+  --vi-color-beige-100:#f2ece6;
+  --vi-color-beige-200:#e8dfd8;
+  --vi-color-beige-300:#d7cbc1;
+  --vi-color-beige-400:#bca89a;
+  --vi-color-beige-500:#a58973;
+  --vi-color-beige-600:#8b6c55;
+  --vi-color-beige-700:#745744;
+  --vi-color-beige-800:#5b4333;
+  --vi-color-beige-900:#493427;
+  --vi-color-beige-1000:#35261d;
+  --vi-color-purple-50:#f0f1ff;
+  --vi-color-purple-100:#e2e3ff;
+  --vi-color-purple-200:#d8d9ff;
+  --vi-color-purple-300:#9fa2f9;
+  --vi-color-purple-400:#6c65e9;
+  --vi-color-purple-500:#4c42d6;
+  --vi-color-purple-600:#3d2fc0;
+  --vi-color-purple-700:#382a97;
+  --vi-color-purple-800:#32237a;
+  --vi-color-purple-900:#2b1e5c;
+  --vi-color-purple-1000:#221744;
+  --vi-color-mint-50:#dcf9fa;
+  --vi-color-mint-100:#c3efef;
+  --vi-color-mint-200:#b6e8e8;
+  --vi-color-mint-300:#97d8d6;
+  --vi-color-mint-400:#60c7c0;
+  --vi-color-mint-500:#35b6a9;
+  --vi-color-mint-600:#2e9e8f;
+  --vi-color-mint-700:#2a8475;
+  --vi-color-mint-800:#22675a;
+  --vi-color-mint-900:#1c4f43;
+  --vi-color-mint-1000:#163b32;
+  --vi-vr-peal:2px;
+  --vi-vr-yellow:4px;
+  --vi-vr-melon:6px;
+  --vi-vr-brown:8px;
+  --vi-vr-ocher:10px;
+  --vi-vr-orange:12px;
+  --vi-vr-pink:16px;
+  --vi-vr-red:20px;
+  --vi-vr-fuchsia:24px;
+  --vi-vr-purple:32px;
+  --vi-vr-blue:36px;
+  --vi-vr-sapphire:40px;
+  --vi-vr-mint:44px;
+  --vi-vr-green:64px;
+  --vi-vr-jade:80px;
+}
+
+/* Typography metrics extracted from website classes, without font-family.
+   Exact selectors and property provenance: references/upstream/manifest.json. */
+:root {
+  /* heading-v3: ._heading_5vy1f_8._v3_5vy1f_21 */
+  --vi-type-heading-v3-size: 24px;
+  --vi-type-heading-v3-leading: 28px;
+  --vi-type-heading-v3-weight: 700;
+  /* body-xl-tight: ._body-XL-tight_10oca_124 */
+  --vi-type-body-xl-tight-size: 20px;
+  --vi-type-body-xl-tight-leading: 24px;
+  --vi-type-body-xl-tight-weight: 400;
+  /* body-xlm-tight: ._body-XLm-tight_10oca_106 */
+  --vi-type-body-xlm-tight-size: 20px;
+  --vi-type-body-xlm-tight-leading: 24px;
+  --vi-type-body-xlm-tight-weight: 500;
+  /* text-v6: ._text_5vy1f_54._v6_5vy1f_36,._text_5vy1f_54._v7_5vy1f_41 */
+  --vi-type-text-v6-size: 18px;
+  --vi-type-text-v6-leading: 30px;
+  --vi-type-text-v6-weight: 400;
+  /* body-l-tight: ._body-L-tight_10oca_160 */
+  --vi-type-body-l-tight-size: 18px;
+  --vi-type-body-l-tight-leading: 24px;
+  --vi-type-body-l-tight-weight: 400;
+  /* body-m-tight: ._body-M-tight_10oca_196 */
+  --vi-type-body-m-tight-size: 16px;
+  --vi-type-body-m-tight-leading: 20px;
+  --vi-type-body-m-tight-weight: 400;
+  /* body-mm-tight: ._body-Mm-tight_10oca_178 */
+  --vi-type-body-mm-tight-size: 16px;
+  --vi-type-body-mm-tight-leading: 20px;
+  --vi-type-body-mm-tight-weight: 500;
+  /* body-s-wide: ._body-S-wide_10oca_223 */
+  --vi-type-body-s-wide-size: 14px;
+  --vi-type-body-s-wide-leading: 20px;
+  --vi-type-body-s-wide-weight: 400;
+  /* text-v3: ._text_5vy1f_54 */
+  --vi-type-text-v3-size: 14px;
+  --vi-type-text-v3-leading: 20px;
+  --vi-type-text-v3-weight: 300;
+  /* text-v1: ._text_5vy1f_54 */
+  --vi-type-text-v1-size: 14px;
+  --vi-type-text-v1-leading: 20px;
+  --vi-type-text-v1-weight: 500;
+  /* body-s-tight: ._body-S-tight_10oca_232 */
+  --vi-type-body-s-tight-size: 14px;
+  --vi-type-body-s-tight-leading: 16px;
+  --vi-type-body-s-tight-weight: 400;
+  /* body-sm-tight: ._body-Sm-tight_10oca_214 */
+  --vi-type-body-sm-tight-size: 14px;
+  --vi-type-body-sm-tight-leading: 16px;
+  --vi-type-body-sm-tight-weight: 500;
+  /* body-xs-tight: ._body-XS-tight_10oca_268 */
+  --vi-type-body-xs-tight-size: 13px;
+  --vi-type-body-xs-tight-leading: 16px;
+  --vi-type-body-xs-tight-weight: 400;
+  /* counter-medium: ._counter_dk73b_8._-medium_dk73b_47 ._counter-input_dk73b_66,._counter_dk73b_8._-medium_dk73b_47 ._counter-unit_dk73b_67 */
+  --vi-type-counter-medium-size: 16px;
+  --vi-type-counter-medium-leading: 20px;
+  --vi-type-counter-medium-weight: 600;
+  /* counter-large: ._counter_dk73b_8._-large_dk73b_53 ._counter-input_dk73b_66,._counter_dk73b_8._-large_dk73b_53 ._counter-unit_dk73b_67 */
+  --vi-type-counter-large-size: 18px;
+  --vi-type-counter-large-leading: 24px;
+  --vi-type-counter-large-weight: 600;
+}
+
+/* Spacing and required layout dependencies extracted from the saved website CSS.
+   Exact selectors, properties and literal components: upstream manifest.spacing_sources. */
+:root {
+  --vi-spacing-1: 1px;
+  --vi-spacing-3: 3px;
+  --vi-spacing-5: 5px;
+  --vi-spacing-7: 7px;
+  --vi-spacing-14: 14px;
+  --vi-spacing-15: 15px;
+  --vi-spacing-18: 18px;
+  --vi-spacing-22: 22px;
+  --vi-spacing-25: 25px;
+  --vi-spacing-26: 26px;
+  --vi-spacing-28: 28px;
+  --vi-spacing-30: 30px;
+  --vi-spacing-34: 34px;
+  --vi-spacing-38: 38px;
+  --vi-spacing-50: 50px;
+  --vi-spacing-56: 56px;
+  --vi-spacing-60: 60px;
+  --vi-spacing-62: 62px;
+  --vi-spacing-100: 100px;
+  --vi-spacing-190: 190px;
+  --vi-spacing-360: 360px;
+  --vi-spacing-zero: 0px;
+  --vi-spacing-auto: auto;
+  --vi-spacing-center: 50%;
+  --vi-spacing-full: 100%;
+  --vi-layout-viewport-width: 100vw;
+  --vi-layout-list-height: 244px;
+}

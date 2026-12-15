@@ -1,0 +1,156 @@
+@import url("./theme/foundation.css");
+@import url("./theme/semantic.css");
+@import url("./theme/app.css");
+@import url("./theme/typography.css");
+
+/* COMMON, presentation only. B2C brand palette and Vi Sans:
+   https://brand.vseinstrumenti.ru/design-segmentation#tab3
+   Evidence and original assets: references/brand-visuals-2026-10-29/manifest.json.
+   Sizes, spacing and layout are deck adaptations, not measured brand rules. */
+@font-face {
+  font-family: "Vi Sans Deck";
+  src: url("./assets/fonts/VI_Sans_Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vi Sans Deck";
+  src: url("./assets/fonts/VI_Sans_DemiBold.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vi Sans Deck";
+  src: url("./assets/fonts/VI_Sans_ExtraBold.woff") format("woff");
+  font-weight: 800;
+  font-display: swap;
+}
+:root {
+  --font-family: "Vi Sans Deck", Arial, sans-serif;
+  --text-heading-weight: 600;
+  --text-title-weight: 800;
+  --text-price-weight: 600;
+  --color-primary: rgb(var(--vi-primary));
+  --color-primary-pressed: #b80202;
+  --color-text: rgb(var(--vi-text));
+  --color-subtle: color-mix(in srgb, var(--color-text) 76%, white);
+  --color-bg: #f2f3f6;
+  --color-surface: rgb(var(--vi-background));
+  --color-control: var(--vi-color-gray-200);
+  --color-line: #e2e4e9;
+  --color-stroke-control: var(--color-line);
+  --color-focus: var(--color-primary);
+  --deck-background: url("./assets/gradient-linear.svg") center / cover no-repeat;
+  --deck-panel-background: var(--color-surface);
+  --deck-pill-background: transparent;
+  --deck-pill-color: #707075;
+  --deck-pill-border-color: var(--deck-pill-color);
+  --deck-pill-border-width: 1.5px;
+  --deck-cover-background: url("./assets/gradient-red-side.svg") center / cover no-repeat;
+  --deck-cover-color: var(--color-surface);
+  /* COMMON: official communication layouts 1 and 2, 1920 x 1080.
+     Layout 2: logo ratio 1653/837, frame = logo height / 4.
+     Solving width = 3 columns + 2 frames gives width / (12*ratio + 2).
+     Layout 1: the logo sits inside the half-width panel. */
+  --deck-width: 1920px;
+  --deck-height: 1080px;
+  --deck-logo-ratio: calc(1653 / 837);
+  --deck-inset: calc(var(--deck-width) / (12 * var(--deck-logo-ratio) + 2));
+  --deck-work-width: calc(var(--deck-width) - 2 * var(--deck-inset));
+  --deck-work-height: calc(var(--deck-height) - 2 * var(--deck-inset));
+  --deck-column-width: calc(var(--deck-work-width) / 3);
+  --deck-rail-logo-height: calc(var(--deck-column-width) / var(--deck-logo-ratio));
+  --deck-support-width: calc(var(--deck-column-width) * 2 - var(--deck-gap));
+  --deck-brand-radius: calc(var(--deck-rail-logo-height) / 4);
+  --deck-half-logo-height: var(--vi-vr-jade);
+  --deck-cover-logo-height: 120px;
+  --deck-cover-logo-ratio: calc(203 / 103);
+  --deck-half-frame: calc(var(--deck-half-logo-height) / 4);
+  --deck-half-panel-width: calc((var(--deck-width) - 2 * var(--deck-half-frame)) / 2);
+  --deck-half-panel-height: calc(var(--deck-height) - 2 * var(--deck-half-frame));
+  --deck-pane-inset: var(--space-9);
+  --deck-copy-inset: calc(var(--space-9) * 2);
+  --deck-half-panel-radius: calc(var(--deck-pane-inset) + var(--deck-half-logo-height) / 4);
+  --deck-gap: var(--space-8);
+  --deck-card-inset: var(--space-9);
+  --deck-panel-radius: calc(var(--space-8) * 2);
+  --deck-evidence-radius: var(--space-8);
+  --deck-pill-font: var(--deck-small);
+  --deck-pill-padding-y: var(--space-4);
+  --deck-pill-padding-x: var(--space-6);
+  --deck-market-logo-height: var(--space-8);
+  --deck-market-symbol-logo-height: calc(var(--deck-market-logo-height) * 2);
+  --deck-market-logo-width: 200px;
+  --deck-pill-radius: var(--space-6);
+  --deck-number-top: var(--space-8);
+  --deck-number-right: var(--space-9);
+  --deck-row-number-width: calc(var(--space-10) * 2);
+  --deck-number: 600 48px / 52px var(--font-family);
+  --deck-title: 800 56px / 60px var(--font-family);
+  --deck-half-title: 800 48px / 52px var(--font-family);
+  --deck-display: 800 76px / var(--vi-vr-jade) var(--font-family);
+  --deck-body: 400 var(--vi-vr-purple) / 42px var(--font-family);
+  --deck-small: 400 26px / 34px var(--font-family);
+  --deck-label: 400 var(--vi-vr-red) / 26px var(--font-family);
+  --deck-eyebrow: var(--deck-small);
+  --deck-heading: 600 34px / var(--vi-vr-sapphire) var(--font-family);
+  --deck-proof-title: var(--deck-half-title);
+  --deck-art-inset: var(--deck-half-frame);
+  --deck-art-width: calc(var(--deck-half-panel-width) - var(--deck-gap));
+  --deck-art-height: var(--deck-half-panel-height);
+  --deck-immersion-art-bottom: calc(var(--deck-card-inset) * -10);
+  --deck-immersion-art-right: calc(var(--deck-card-inset) * -3);
+  --deck-proof-gap: var(--space-9);
+  --deck-proof-copy-gap: var(--space-5);
+  --deck-proof-copy-gap-dense: var(--space-4);
+  --deck-audit-description-height: 126px;
+  --deck-proof-figure-width: calc((var(--deck-support-width) - var(--deck-proof-gap)) / 2);
+  --deck-context-screen-width: 440px;
+  --deck-context-screen-height: 660px;
+  --deck-context-triple-screen-width: calc((var(--deck-support-width) - 2 * var(--deck-proof-gap)) / 3);
+  --deck-context-triple-screen-height: calc(var(--deck-context-triple-screen-width) * 1.5);
+  --deck-context-pickup-screen-height: calc(var(--deck-context-triple-screen-width) * 889 / 400);
+  --deck-conditions-width: calc((var(--deck-support-width) - var(--deck-gap)) / 2);
+  --deck-mobile-radius: var(--space-8);
+  --deck-mobile-outline: var(--geometry-px-1);
+  --deck-mobile-shadow: 0 var(--vi-vr-pink) 48px #1c21261a;
+  --deck-focus-stroke: var(--vi-vr-yellow);
+  --deck-focus-arrow-width: 84px;
+  --deck-focus-arrow-height: 84px;
+  --deck-focus-head-width: 18px;
+  --deck-focus-head-height: var(--vi-vr-red);
+  --deck-rule-width: var(--geometry-px-1);
+  --deck-signal-rule-width: 3px;
+  --deck-ui-height: calc(var(--space-10) + var(--space-6));
+  --deck-ui-button: var(--space-10);
+  --deck-nav-width: 280px;
+  --deck-progress-width: 460px;
+  --deck-blank: transparent;
+  --deck-slide-scale: 1;
+}
+
+/* Derived values must be resolved in the cover scope, where its logo is larger. */
+.cover {
+  --deck-half-logo-height: var(--deck-cover-logo-height);
+  --deck-half-frame: calc(var(--deck-half-logo-height) / 4);
+  --deck-half-panel-width: calc((var(--deck-width) - 2 * var(--deck-half-frame)) / 2);
+  --deck-half-panel-height: calc(var(--deck-height) - 2 * var(--deck-half-frame));
+  --deck-half-panel-radius: calc(var(--deck-pane-inset) + var(--deck-half-logo-height) / 4);
+  --deck-art-inset: var(--deck-half-frame);
+  --deck-art-width: calc(var(--deck-half-panel-width) - var(--deck-gap));
+  --deck-art-height: var(--deck-half-panel-height);
+}
+
+.dense-copy {
+  --deck-proof-copy-gap: var(--deck-proof-copy-gap-dense);
+}
+
+.three-proof {
+  --deck-context-screen-width: var(--deck-context-triple-screen-width);
+  --deck-context-screen-height: var(--deck-context-triple-screen-height);
+}
+
+.pickup-proof {
+  --deck-context-screen-height: var(--deck-context-pickup-screen-height);
+  --deck-mobile-radius: var(--space-10);
+}

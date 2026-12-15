@@ -1,0 +1,709 @@
+/* COMMON. Website spacing inheritance: docs/design/spacing.md.
+   Other scoped adaptations: docs/design/components.md and motion.md. */
+:root {
+  /* COMMON catalog: reference proportions, existing prototype scale. */
+  --catalog-category-width: 116px;
+  --catalog-category-height: 148px;
+  --catalog-category-photo-height: var(--vi-vr-jade);
+  --catalog-product-photo-size: 112px;
+  --catalog-product-action-width: var(--stepper-width);
+  --catalog-product-gap: var(--space-9);
+  --catalog-products-top-inset: var(--space-6);
+  --catalog-no-results-top-inset: calc(var(--space-8) + var(--space-8));
+  --empty-collection-illustration-width: 112px;
+  --empty-collection-illustration-height: var(--empty-collection-illustration-width);
+  --empty-collection-illustration-stroke: 3px;
+  --empty-collection-copy-width: 320px;
+}
+:root {
+  /* COMMON: preserve the approved light palette in the prototype and deck. */
+  color-scheme: only light;
+  --color-primary: rgb(var(--vi-primary));
+  --color-primary-pressed: var(--vi-color-red-700);
+  --color-text: rgb(var(--vi-text));
+  --color-muted: rgb(var(--vi-text-secondary));
+  --color-icon: rgb(var(--vi-icon)); /* Website --vi-icon: 147, 153, 158. */
+  --color-subtle: var(--vi-color-gray-700);
+  --color-bg: rgb(var(--vi-background-secondary));
+  --color-surface: rgb(var(--vi-background));
+  --color-control: rgb(var(--vi-secondary-light));
+  --color-line: rgb(var(--vi-stroke));
+  --color-stroke-control: rgb(var(--vi-secondary));
+  --color-placeholder: var(--vi-color-gray-600);
+  --color-secondary-text: var(--vi-color-gray-600);
+  --color-page: rgb(var(--vi-stroke));
+  --color-focus: var(--vi-color-blue-500);
+  --color-success: rgb(var(--vi-success));
+  --color-error: var(--vi-color-red-500);
+  --color-delivery-partial: var(--vi-color-yellow-500);
+  --color-orange: var(--vi-color-orange-500);
+  --space-1: var(--vi-vr-peal);
+  --space-2: var(--vi-vr-yellow);
+  --space-3: var(--vi-vr-melon);
+  --space-4: var(--vi-vr-brown);
+  --space-5: var(--vi-vr-orange);
+  --space-6: var(--vi-vr-pink);
+  --space-7: var(--vi-spacing-18);
+  --space-8: var(--vi-vr-fuchsia);
+  --space-9: var(--vi-vr-purple);
+  --space-10: var(--vi-vr-sapphire);
+  --radius-sm: var(--vi-radius-xs);
+  --radius-input: var(--vi-radius-s);
+  --radius-button: var(--vi-radius-s);
+  --radius-payment-selected: var(--vi-radius-m);
+  --radius-card: var(--vi-radius-l);
+  --radius-prototype-screen: var(--vi-radius-3xl);
+  --radius-bottom-panel: var(--vi-radius-l);
+  --layout-panel-underlay-margin-bottom: calc(-1 * var(--radius-bottom-panel));
+  --layout-heading-close-margin: var(--vi-spacing-auto);
+  --destination-menu-width: 176px;
+  --layout-after-header-scroll-overlap: calc(-1 * var(--radius-card));
+  --layout-after-checkout-top-inset: calc(var(--radius-card) + var(--space-5));
+  --radius-sheet: var(--vi-radius-l);
+  --radius-pill: var(--vi-radius-3xl);
+  --radius-round: 50%;
+  --shadow-card: 0 var(--vi-vr-peal) var(--vi-vr-melon) #0001, 0 0 var(--vi-vr-peal) #00000005;
+  --shadow-footer: 0 -4px var(--vi-vr-red) #2026290d;
+  --shadow-phone: 0 var(--vi-vr-brown) var(--vi-vr-green) #0002;
+  --phone-width: 400px;
+  --phone-height: 100dvh;
+  --phone-desktop-max-height: 889px;
+  --status-height: var(--vi-vr-mint);
+  --header-height: var(--vi-vr-green);
+  --checkout-header-bottom-trim: var(--space-2);
+  --control-height: 48px;
+  --field-outline-error-reserve: calc(var(--text-small-leading) / 2);
+  --button-height: 56px;
+  --icon-size: var(--vi-vr-fuchsia);
+  --icon-leading: 1;
+  --motion-press: 100ms;
+  --motion-press-feedback: var(--motion-sheet);
+  --press-feedback-opacity: 0.12;
+  --press-feedback-radius: 50%;
+  --press-feedback-layer: 1;
+  --color-press-feedback: currentColor;
+  --motion-screen: 120ms;
+  --motion-method: 150ms;
+  --motion-action: 140ms;
+  --motion-content-opacity: 0.5;
+  --motion-sheet: 180ms;
+  --motion-close: 160ms;
+  --motion-close-from-opacity: 1;
+  --motion-close-from-transform: translateY(0);
+  --motion-close-from-overlay: var(--overlay);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --overlay: rgba(0, 0, 0, 0.6);
+}
+
+/* Existing component geometry: scoped adaptation, U2026-11-02. */
+:root {
+  --tile-width: 168px;
+  --tile-padding: var(--vi-vr-brown);
+  --tile-photo-height: 152px;
+  --tile-radius: var(--vi-radius-s);
+  --tile-action-height: var(--vi-vr-blue);
+  --tab-selected-border: var(--vi-vr-peal);
+}
+
+:root {
+  --product-checkout-height: calc(var(--text-button-leading) + var(--text-label-leading) + var(--space-1) + 2 * var(--product-checkout-padding-block));
+  --product-checkout-padding-block: var(--space-4);
+}
+
+/* Component colors: scoped adaptation. Spacing inherits website definitions. */
+:root {
+  --color-system-text: var(--vi-color-gray-1100);
+  --color-card-outline: var(--vi-color-gray-100);
+  --color-gallery-dot: var(--vi-color-gray-300);
+  --color-discount: rgb(var(--vi-accent));
+  --color-review-media: var(--vi-color-gray-1000);
+  --color-comparison-background: rgb(var(--vi-info-light));
+  --color-transparent: transparent;
+  --color-map-canvas: #fbfaf3;
+  --color-store-text: var(--vi-color-gray-900);
+  --color-store-note: rgb(var(--vi-text-secondary));
+  --color-date-disabled: var(--vi-color-gray-500);
+  --color-date-rule: var(--vi-color-gray-700);
+  /* Keep zero a length so standalone height calculations remain valid. */
+  --space-zero: var(--vi-spacing-zero);
+  --layout-html-margin: var(--space-zero);
+  --layout-phone-margin: var(--vi-spacing-auto);
+  --layout-status-bar-padding: var(--space-zero) var(--space-9);
+  --space-px-3: var(--vi-spacing-3);
+  --layout-status-bar-div-gap: var(--space-2);
+  --status-icon-size: var(--vi-vr-red);
+  --space-px-10: var(--vi-vr-ocher);
+  --layout-app-header-padding: var(--space-zero) var(--space-4);
+  --layout-app-header-gap: var(--space-4);
+  --layout-route-product-app-header-padding: var(--layout-app-header-padding);
+  --geometry-px-1: var(--vi-spacing-1);
+  --layout-route-product-app-header-gap: var(--space-1);
+  --layout-route-product-app-header-icon-button-padding: var(--space-3);
+  --layout-search-trigger-gap: var(--space-4);
+  --layout-search-trigger-padding: var(--space-px-10) var(--header-search-icon-inset);
+  --layout-checkout-page-padding-bottom: var(--space-1);
+  --layout-order-footer-padding: var(--space-5) var(--space-7) var(--space-6);
+  --layout-order-footer-hr-margin: var(--space-5) var(--space-zero);
+  --layout-footer-action-gap: var(--space-6);
+  --layout-shipping-unknown-margin: var(--space-zero);
+  --space-px-14: var(--vi-spacing-14);
+  --layout-cart-footer-padding-top: var(--space-px-14);
+  --space-px-20: var(--vi-vr-red);
+  --layout-cart-footer-footer-total-margin-bottom: var(--space-px-20);
+  --layout-cart-footer-footer-total-gap: var(--space-4);
+  --layout-cart-footer-footer-total-old-price-margin-left: var(--vi-spacing-auto);
+  --layout-cart-page-padding: var(--space-zero) var(--space-7) var(--space-7);
+  --layout-cart-selection-gap: var(--space-3);
+  --layout-cart-selection-margin-bottom: var(--space-5);
+  --layout-cart-selection-button-padding: var(--space-zero);
+  --layout-cart-number-margin-bottom: var(--space-5);
+  --layout-cart-product-gap: var(--space-6);
+  --space-px-30: var(--vi-spacing-30);
+  --layout-cart-product-margin-bottom: var(--space-px-30);
+  --layout-cart-picture-button-padding: var(--space-zero);
+  --layout-cart-picture-checkbox-margin-top: var(--space-2);
+  --cart-photo-selection-inset: var(--space-2);
+  --cart-photo-selection-offset: calc(-1 * var(--cart-photo-selection-inset));
+  --layout-cart-product-name-padding: var(--space-zero);
+  --layout-cart-product-body-p-small-margin: var(--space-4) var(--space-zero) var(--space-px-14);
+  --layout-cart-price-line-gap: var(--space-4);
+  --layout-cart-availability-margin: var(--space-6) var(--space-zero) var(--space-zero);
+  --layout-empty-cart-gap: var(--space-px-20);
+  --layout-empty-cart-copy-gap: var(--space-5);
+  --layout-after-empty-cart-icon-title-gap: var(--space-6);
+  --layout-after-empty-cart-title-button-gap: var(--space-8);
+  --space-px-80: var(--vi-vr-jade);
+  --layout-empty-cart-padding: var(--space-px-80) var(--space-zero);
+  --layout-promo-padding-top: var(--space-px-44);
+  --space-px-22: var(--vi-spacing-22);
+  --layout-promo-padding-bottom: var(--space-px-22);
+  --layout-promo-h2-gap: var(--space-5);
+  --layout-promo-h2-margin-bottom: var(--space-6);
+  --layout-promo-input-gap: var(--space-7);
+  --layout-section-heading-padding: var(--space-zero);
+  --layout-section-heading-margin-bottom: var(--space-px-14);
+  --layout-section-heading-gap: var(--space-px-10);
+  --layout-section-chevron-margin-left: var(--vi-spacing-auto);
+  --layout-recommendation-track-gap: var(--space-5);
+  --space-px-5: var(--vi-spacing-5);
+  --layout-recommendation-track-padding: var(--space-1) var(--space-1) var(--space-px-5);
+  --layout-recommendation-gap: var(--space-5);
+  --layout-recommendation-padding: var(--space-7);
+  --layout-recommendation-photo-padding: var(--space-zero);
+  --layout-recommendation-name-padding: var(--space-zero);
+  --layout-recommendation-bottom-gap: var(--space-5);
+  --layout-vertical-cards-recommendation-gap: var(--space-4);
+  --layout-gallery-margin-bottom: var(--space-px-14);
+  --layout-main-photo-padding: var(--space-px-20) var(--space-7) var(--space-zero);
+  --layout-gallery-actions-left: var(--space-7);
+  --space-px-28: var(--vi-spacing-28);
+  --layout-gallery-actions-bottom: var(--space-px-28);
+  --layout-gallery-actions-gap: var(--space-5);
+  --layout-gallery-dots-gap: var(--space-px-5);
+  --layout-gallery-dots-bottom: var(--space-px-14);
+  --layout-gallery-dots-button-padding: var(--space-zero);
+  --layout-breadcrumbs-gap: var(--space-2);
+  --layout-breadcrumbs-margin-bottom: var(--space-6);
+  --layout-breadcrumbs-button-gap: var(--space-4);
+  --layout-breadcrumbs-button-padding: var(--space-px-5) var(--space-px-10);
+  --layout-tagline-margin-bottom: var(--space-4);
+  --layout-product-title-margin-top: var(--space-2);
+  --layout-rating-gap: var(--space-4);
+  --layout-rating-margin: var(--space-px-10) var(--space-zero) var(--space-px-22);
+  --layout-rating-button-gap: var(--space-px-5);
+  --layout-rating-button-padding: var(--space-zero);
+  --layout-power-label-margin-bottom: var(--space-px-10);
+  --layout-power-chips-gap: var(--space-4);
+  --layout-power-chips-margin: var(--space-zero) calc(-1 * var(--space-7)) var(--space-px-28);
+  --layout-power-chips-button-padding: var(--space-4) var(--space-5);
+  --space-px-7: var(--vi-spacing-7);
+  --layout-power-chips-selected-padding: var(--space-px-7) var(--space-5);
+  --layout-purchase-card-padding: var(--space-6);
+  --layout-discount-padding: var(--space-1) var(--space-3);
+  --layout-discount-margin-left: var(--space-4);
+  --layout-stock-margin: var(--space-px-20) var(--space-zero) var(--space-3);
+  --layout-stock-line-margin-bottom: var(--space-7);
+  --layout-availability-padding: var(--space-6);
+  --layout-guarantee-margin-top: var(--space-px-14);
+  --layout-guarantee-gap: var(--space-4);
+  --layout-guarantee-padding: var(--space-px-10);
+  --layout-guarantee-icon-last-child-margin-left: var(--vi-spacing-auto);
+  --layout-product-buy-gap: var(--space-5);
+  --layout-product-buy-padding: var(--space-4) var(--space-7);
+  --layout-bottom-nav-padding-top: var(--space-px-3);
+  --layout-bottom-nav-button-gap: var(--space-1);
+  --layout-bottom-nav-button-padding: var(--space-zero);
+  --layout-bottom-nav-b-right: calc(-1 * var(--space-3));
+  --layout-bottom-nav-b-top: calc(-1 * var(--space-1));
+  --layout-specs-div-padding: var(--space-5) var(--space-zero);
+  --space-px-15: var(--vi-spacing-15);
+  --layout-specs-div-gap: var(--space-px-15);
+  --layout-specs-dd-margin: var(--space-zero);
+  --layout-spec-expand-padding: var(--space-2) var(--space-zero);
+  --layout-description-copy-padding-top: var(--space-px-20);
+  --layout-reviews-rating-padding: var(--space-6) var(--space-zero);
+  --layout-reviews-rating-gap: var(--space-4);
+  --layout-reviews-rating-icon-margin-left: var(--vi-spacing-auto);
+  --layout-review-media-gap: var(--space-4);
+  --layout-review-media-margin-bottom: var(--space-6);
+  --layout-review-media-button-padding: var(--space-zero);
+  --layout-review-media-icon-left: calc(var(--vi-spacing-center) - var(--space-px-10));
+  --layout-review-media-icon-top: var(--space-px-22);
+  --layout-review-card-padding: var(--space-5);
+  --layout-review-card-margin-bottom: var(--space-px-10);
+  --layout-review-card-p-margin: var(--space-4) var(--space-zero);
+  --layout-brand-gap: var(--space-7);
+  --layout-brand-margin-bottom: var(--space-7);
+  --layout-brand-p-margin: var(--space-3) var(--space-zero) var(--space-zero);
+  --layout-brand-links-gap: var(--space-5);
+  --layout-brand-links-margin-bottom: var(--space-px-20);
+  --layout-brand-links-button-padding: var(--space-px-10);
+  --layout-tag-list-gap: var(--space-4);
+  --layout-tag-list-margin-top: var(--space-6);
+  --layout-tag-list-button-padding: var(--space-px-5) var(--space-px-10);
+  --layout-comparison-banner-padding: var(--space-px-7);
+  --layout-checkout-details-padding-top: var(--space-px-14);
+  --layout-checkout-details-padding-bottom: var(--space-4);
+  --layout-city-gap: var(--space-3);
+  --layout-city-padding: var(--space-zero);
+  --layout-checkout-details-divider-margin: var(--space-px-10) var(--space-zero) var(--space-px-20);
+  --layout-method-track-gap: var(--space-px-10);
+  --layout-method-track-margin: var(--space-px-14) calc(-1 * var(--space-7)) var(--space-zero);
+  --layout-method-track-padding: var(--space-zero) var(--space-7) var(--space-1);
+  --layout-method-padding: var(--space-5);
+  --delivery-method-height: 86px;
+  --layout-method-track-divider-margin: var(--space-7) var(--space-zero) var(--space-zero);
+  --layout-checkout-details-row-padding: var(--space-px-20) var(--space-zero);
+  --layout-checkout-details-row-subtitle-margin-top: var(--space-3);
+  --layout-contact-name-margin-bottom: var(--space-3);
+  --layout-checkout-details-switch-row-margin-top: var(--space-3);
+  --layout-recipient-fields-padding-top: var(--space-5);
+  --layout-recipient-fields-gap: var(--space-5);
+  --layout-recipient-fields-padding-bottom: var(--space-5);
+  --layout-delivery-address-padding-top: var(--space-8);
+  --layout-delivery-address-h2-margin-bottom: var(--space-px-14);
+  --layout-address-button-gap: var(--space-4);
+  --layout-address-button-padding: var(--space-px-7) var(--space-5);
+  --layout-address-extras-gap: var(--space-4);
+  --layout-address-extras-margin-top: var(--space-px-10);
+  --layout-address-extras-field-input-padding: var(--space-5);
+  --layout-lifting-link-gap: var(--space-px-5);
+  --layout-lifting-link-margin-top: var(--space-5);
+  --layout-lifting-link-padding: var(--space-zero);
+  --layout-delivery-address-divider-margin: var(--space-px-28) var(--space-zero) var(--space-zero);
+  --layout-order-products-h2-margin-bottom: var(--space-1);
+  --layout-order-product-thumb-margin: var(--space-6) var(--space-zero) var(--space-7);
+  --layout-order-product-thumb-padding: var(--space-4);
+  --layout-pickup-dates-gap: var(--space-4);
+  --layout-pickup-dates-margin-right: calc(-1 * var(--space-7));
+  --chip-padding: var(--space-3) var(--space-5);
+  --layout-pickup-dates-button-padding: var(--chip-padding);
+  --layout-storage-margin: var(--space-7) var(--space-zero) var(--space-zero);
+  --layout-date-button-padding: var(--space-4) var(--space-5);
+  --layout-payments-h2-margin-bottom: var(--space-px-14);
+  --layout-payment-group-padding: var(--space-px-5);
+  --layout-payment-options-padding: var(--space-zero);
+  --layout-payment-row-gap: var(--space-px-10);
+  --layout-payment-row-padding: var(--space-px-14) var(--space-5);
+  --layout-payments-info-box-padding: var(--space-4);
+  --layout-payments-info-box-gap: var(--space-px-10);
+  --layout-payments-info-box-icon-padding: var(--space-5);
+  --layout-comment-textarea-padding: var(--space-5);
+  --layout-carrier-notice-margin: var(--space-px-10) var(--space-zero) var(--space-px-14);
+  --layout-route-map-status-bar-top: var(--space-zero);
+  --layout-route-map-status-bar-left: var(--space-zero);
+  --layout-route-map-status-bar-right: var(--space-zero);
+  --layout-route-map-app-header-top: var(--status-height);
+  --layout-route-map-app-header-left: var(--space-zero);
+  --layout-route-map-app-header-right: var(--space-zero);
+  --layout-static-map-inset: var(--space-zero) var(--space-zero) var(--vi-spacing-center);
+  --layout-static-map-padding: var(--space-zero);
+  --layout-map-page-icon-button-right: var(--space-7);
+  --layout-map-page-icon-button-bottom: var(--space-px-360);
+  --layout-map-point-bottom: var(--space-zero);
+  --layout-map-point-left: var(--space-zero);
+  --layout-map-point-right: var(--space-zero);
+  --space-px-50: var(--vi-spacing-50);
+  --space-px-34: var(--vi-spacing-34);
+  --layout-map-point-padding: var(--space-px-50) var(--space-7) var(--space-px-34);
+  --layout-map-point-icon-button-right: var(--space-1);
+  --layout-map-point-icon-button-top: var(--space-3);
+  --layout-map-handle-top: var(--space-px-10);
+  --layout-map-handle-left: calc(var(--vi-spacing-center) - var(--space-7));
+  --layout-map-point-h2-margin-bottom: var(--space-5);
+  --layout-map-point-p-margin-bottom: var(--space-px-14);
+  --layout-map-actions-gap: var(--space-4);
+  --layout-map-actions-margin: var(--space-px-28) var(--space-zero) var(--space-7);
+  --layout-map-actions-button-padding: var(--space-px-10) var(--space-4);
+  --layout-store-copy-padding: var(--space-5) var(--space-6) var(--space-px-20);
+  --layout-store-copy-strong-margin-bottom: var(--space-4);
+  --layout-store-copy-p-margin-bottom: var(--space-px-14);
+  --layout-plain-link-padding: var(--space-4) var(--space-zero);
+  --layout-store-warning-margin-top: var(--space-px-34);
+  --layout-store-copy-divider-margin: var(--space-px-14) calc(-1 * var(--space-6));
+  --layout-lifting-copy-padding-bottom: var(--space-px-30);
+  --layout-lifting-copy-li-margin-bottom: var(--space-8);
+  --layout-search-result-gap: var(--space-6);
+  --layout-search-result-padding: var(--space-px-14);
+  --layout-share-text-padding: var(--space-5);
+  --layout-share-text-margin-bottom: var(--space-px-14);
+  --layout-completion-icon-margin: var(--space-zero) var(--space-zero) var(--space-px-20);
+  --layout-app-header-gap-variant-2: var(--space-2);
+  --layout-cart-product-gap-variant-2: var(--space-5);
+  --layout-promo-input-gap-variant-2: var(--space-px-10);
+  --layout-date-wheel-gap: var(--space-5);
+  --layout-date-wheel-margin-inline: var(--space-zero);
+  --layout-order-footer-padding-top: var(--space-4);
+  --layout-order-footer-padding-bottom: var(--space-px-10);
+  --layout-order-footer-hr-margin-variant-2: var(--space-4) var(--space-zero);
+  --space-px-38: var(--vi-spacing-38);
+  --layout-map-point-padding-top: var(--space-px-38);
+  --layout-map-point-padding-bottom: var(--space-6);
+  --layout-map-actions-margin-variant-2: var(--space-6) var(--space-zero);
+  --layout-route-product-app-header-gap-variant-2: var(--space-px-5);
+  --layout-breadcrumbs-margin-bottom-variant-2: var(--space-px-14);
+  --layout-breadcrumbs-button-padding-block: var(--space-px-3);
+  --layout-tagline-margin-bottom-variant-2: var(--space-zero);
+  --layout-checkout-details-divider-margin-variant-2: var(--space-px-5) var(--space-zero) var(--space-7);
+  --layout-method-track-margin-top: var(--space-5);
+  --layout-method-track-divider-margin-top: var(--space-6);
+  --layout-checkout-details-row-padding-variant-2: var(--space-7) var(--space-zero) var(--space-px-14);
+  --layout-pickup-dates-button-padding-variant-2: var(--chip-padding);
+  --layout-storage-margin-top: var(--space-6);
+  --layout-address-button-padding-variant-2: var(--space-px-5) var(--space-5);
+  --layout-recommendation-name-margin-bottom-variant-2: var(--space-5);
+  --layout-power-chips-button-padding-variant-2: var(--space-px-7) var(--space-5);
+  --layout-power-chips-selected-padding-variant-2: var(--space-3) var(--space-5);
+  --layout-method-track-divider-margin-variant-2: var(--space-6) var(--space-zero) var(--space-zero);
+  --layout-checkout-details-row-padding-variant-3: var(--space-px-22) var(--space-zero) var(--space-px-14);
+  --layout-checkout-details-padding-bottom-variant-2: var(--space-px-10);
+  --layout-checkout-page-card-margin-bottom: var(--space-px-10);
+  --layout-power-chips-margin-left: var(--space-zero);
+  --layout-power-chips-margin-right: var(--space-zero);
+  --layout-product-page-tabs-padding: var(--space-zero);
+  --layout-product-page-tabs-button-padding: var(--space-px-10) var(--space-4);
+  --layout-recommendation-track-padding-bottom: var(--space-3);
+  --layout-recommendation-favorite-right: var(--space-2);
+  --layout-recommendation-favorite-top: var(--space-2);
+  --layout-recommendation-rating-gap: var(--space-2);
+  --layout-recommendation-rating-margin-bottom: var(--space-3);
+  --layout-recommendation-deal-gap: var(--space-4);
+  --layout-recommendation-deal-discount-padding: var(--space-1) var(--space-3);
+  --layout-vertical-cards-recommendation-name-margin-bottom: var(--space-4);
+  --layout-vertical-cards-recommendation-bottom-margin-top: var(--vi-spacing-auto);
+  --layout-vertical-cards-recommendation-bottom-gap: var(--space-5);
+  --layout-bottom-nav-b-padding-inline: var(--space-1);
+  --layout-h1-margin: var(--space-zero);
+  --layout-p-margin: var(--space-zero) var(--space-zero) var(--space-6);
+  --layout-sr-only-padding: var(--space-zero);
+  --layout-sr-only-margin: calc(-1 * var(--space-1));
+  --layout-icon-button-padding: var(--space-4);
+  --layout-button-padding: var(--space-5) var(--space-6);
+  --layout-radio-margin: var(--space-zero);
+  --layout-radio-checked-after-inset: var(--space-2);
+  --layout-switch-row-gap: var(--space-6);
+  --layout-switch-row-input-right: var(--space-zero);
+  --layout-switch-track-after-left: var(--space-px-3);
+  --layout-switch-track-after-top: var(--space-px-3);
+  --layout-tabs-padding: var(--space-px-3);
+  --layout-tabs-button-padding: var(--space-px-5) var(--space-4);
+  --layout-row-gap: var(--space-4);
+  --layout-row-padding: var(--space-px-20) var(--space-zero);
+  --layout-row-subtitle-margin-top: var(--space-3);
+  --layout-overlay-inset: var(--space-zero);
+  --layout-sheet-padding: var(--space-zero) var(--space-7) var(--space-7);
+  --layout-sheet-icon-button-right: var(--space-2);
+  --layout-sheet-icon-button-top: var(--space-px-10);
+  --layout-drag-handle-padding-top: var(--space-px-10);
+  --space-px-25: var(--vi-spacing-25);
+  --layout-sheet-h2-padding: var(--space-px-10) var(--space-px-25) var(--space-8) var(--space-zero);
+  --layout-sheet-content-padding: var(--space-zero) var(--space-1) var(--space-2);
+  --layout-sheet-content-field-margin-bottom: var(--space-px-14);
+  --layout-sheet-actions-gap: var(--space-5);
+  --layout-sheet-actions-padding-top: var(--space-6);
+  --layout-sheet-actions-bottom: var(--space-zero);
+  --layout-date-sheet-padding: var(--space-zero) var(--space-px-28) var(--space-px-20);
+  --layout-date-sheet-h2-padding: var(--space-px-22) var(--space-zero);
+  --space-px-26: var(--vi-spacing-26);
+  --layout-date-wheel-gap-variant-2: var(--space-px-26);
+  --space-px-62: var(--vi-spacing-62);
+  --layout-date-wheel-margin: var(--space-px-62) var(--space-px-10) var(--space-px-20);
+  --space-px-56: var(--vi-spacing-56);
+  --layout-date-column-padding-bottom: var(--space-px-56);
+  --layout-text-link-padding: var(--space-zero);
+  --layout-divider-margin: var(--space-px-20) var(--space-zero);
+  --layout-info-box-gap: var(--space-5);
+  --layout-info-box-padding: var(--space-5);
+  --layout-info-box-margin-top: var(--space-5);
+  --layout-info-box-icon-padding: var(--space-px-10);
+  --layout-info-box-p-margin: var(--space-zero);
+  --layout-long-copy-h3-margin-bottom: var(--space-px-22);
+  --layout-long-copy-p-margin-bottom: var(--space-8);
+  --layout-long-copy-ul-padding-left: var(--space-px-20);
+  --layout-long-copy-ul-margin: var(--space-8) var(--space-zero);
+  --layout-long-copy-li-margin-bottom: var(--space-8);
+  --space-px-60: var(--vi-spacing-60);
+  --space-px-360: var(--vi-spacing-360);
+  --layout-long-copy-subsection-margin-top: var(--space-px-60);
+}
+
+/* Colors of local SVG artwork; raster reference media remain immutable. */
+:root {
+  --color-sber-primary: #32ac54;
+  --color-sber-blue: #00a5e6;
+  --color-sber-yellow: #d6e200;
+  --color-sber-check: #279c4e;
+  --color-yoo-primary: #8b3ffd;
+}
+
+/* U: icon field / default drawing pairs. Hit targets belong to Button. */
+:root {
+  --icon-field-16: var(--vi-vr-pink);
+  --icon-field-20: var(--vi-vr-red);
+  --icon-field-24: var(--vi-vr-fuchsia);
+  --icon-field-32: var(--vi-vr-purple);
+  --icon-field-40: var(--vi-vr-sapphire);
+  --icon-field-48: 48px;
+  --icon-drawing-12: var(--vi-vr-orange);
+  --icon-drawing-16: var(--icon-field-16);
+  --icon-drawing-20: var(--icon-field-20);
+  --icon-drawing-24: var(--icon-field-24);
+  --icon-drawing-32: var(--icon-field-32);
+  --icon-drawing-40: var(--icon-field-40);
+  --icon-drawing-48: var(--icon-field-48);
+  --icon-default-drawing-16: var(--icon-drawing-12);
+  --icon-default-drawing-20: var(--icon-drawing-16);
+  --icon-default-drawing-24: var(--icon-drawing-20);
+  --icon-default-drawing-32: var(--icon-drawing-24);
+  --icon-default-drawing-40: var(--icon-drawing-32);
+  --icon-default-drawing-48: var(--icon-drawing-40);
+  --icon-button-size: var(--icon-field-40);
+  --icon-button-panel-size: var(--space-px-44);
+  --icon-info-step: var(--vi-vr-peal);
+  --icon-info-unit: 1em;
+}
+
+/* Shared product tile geometry. Sections supply data, never layout overrides. */
+:root {
+  --tile-border-width: 1px;
+  --tile-name-height: calc(3 * var(--text-small-leading));
+  --cart-product-name-height: calc(3 * var(--text-body-leading));
+  --cart-product-name-height-after: calc(2 * var(--text-body-leading));
+  --cart-product-details-gap: var(--space-3);
+  --control-size-compact: var(--vi-vr-blue);
+  --stepper-height: var(--control-size-compact);
+  --stepper-purchase-value-width: var(--space-px-60);
+  --stepper-button-width: var(--vi-vr-blue);
+  --stepper-width: calc(2 * var(--stepper-button-width) + var(--control-size-compact));
+  --stepper-minus-padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  --stepper-plus-padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4);
+  --cart-tile-name-height: calc(2 * var(--text-body-leading));
+  --cart-selection-padding-block: var(--space-5);
+  --color-product-buy-hint: rgb(var(--vi-primary-light));
+  --tile-deal-height: var(--vi-vr-fuchsia);
+  --cart-tile-width: 318px;
+  --cart-tile-photo-width: 42px;
+  --cart-tile-photo-height: 52px;
+  --cart-tile-min-height: 130px;
+  --cart-tile-action-width: var(--stepper-width);
+  --cart-tile-action-height: var(--vi-vr-mint);
+}
+
+/* COMMON: sheet source structure; no illustration, shared by Before and After. */
+:root {
+  --sheet-handle-height: 28px;
+  --sheet-handle-width: var(--vi-vr-purple);
+  --sheet-handle-thickness: var(--vi-vr-yellow);
+  --sheet-date-min-height: 346px;
+  --sheet-heading-content-gap: var(--space-4);
+  --sheet-heading-top-gap: var(--space-2);
+  --sheet-heading-action-overhang: calc((var(--icon-button-size) - var(--text-heading-leading)) / 2);
+  --sheet-heading-action-margin: calc(-1 * var(--sheet-heading-action-overhang));
+  --sheet-heading-text-top-padding: calc(var(--sheet-heading-top-gap) + var(--sheet-heading-action-overhang));
+  --surface-close-size: var(--icon-button-size);
+  --sheet-header-padding: var(--space-zero) var(--space-9) var(--sheet-heading-content-gap) var(--space-zero);
+  --sheet-content-padding: var(--space-zero) var(--space-1) var(--space-2);
+  --lifting-context-end-offset: calc(-1 * var(--space-1));
+  --lifting-info-top-offset: calc((var(--icon-field-24) - var(--icon-button-size)) / 2);
+  --sheet-subheading-padding: var(--space-zero) var(--space-1) var(--space-4);
+  --sheet-footer-gap: var(--space-5);
+  --sheet-footer-padding: var(--space-6) var(--space-zero) var(--space-zero);
+}
+
+/* AFTER: version-specific containers; shared controls remain common. */
+:root {
+  --after-thumb-size: 56px;
+  --order-thumb-tag-left: var(--vi-spacing-center);
+  --after-payment-height: 70px;
+  --after-cart-photo-size: 70px;
+  --comparison-control-height: var(--vi-vr-blue);
+}
+
+
+/* AFTER: demo map geometry and authored schematic palette, not source-site measurements. */
+:root {
+  --layout-map-header-overlap: calc(-1 * var(--radius-card));
+  --map-panel-max-height: 100%;
+  --layout-map-chrome-height: calc(var(--status-height) + var(--header-height));
+  --after-map-image-filter: url(#after-map-sharpen) contrast(1.02);
+  --after-map-image-rendering: -webkit-optimize-contrast;
+  --map-pan-limit: var(--vi-spacing-100);
+  --map-plane-inset: calc(-1 * var(--map-pan-limit));
+  --delivery-map-height: 46dvh;
+  --delivery-map-min-height: 220px;
+  --map-address-x: var(--vi-spacing-center);
+  --map-address-y: var(--vi-spacing-center);
+  --after-map-camera-bottom: var(--vi-spacing-190);
+  --after-map-camera-padding: var(--vi-vr-jade);
+  --color-map-park: #e6f1d9;
+  --color-map-river: #b8def1;
+  --color-map-road: #ffcf86;
+}
+
+/* COMMON: compact confirmation actions, approved for cart removal. */
+:root {
+  --button-compact-height: var(--control-height);
+  --button-small-height: var(--tile-action-height);
+  /* Two spacing steps down from compact (12/18 -> 6/12). */
+  --button-tight-padding-block: var(--space-3);
+  --button-tight-padding-inline: var(--space-5);
+  --button-tight-height: calc(var(--text-button-leading) + 2 * var(--button-tight-padding-block));
+}
+
+:root { --map-point-max-height: 65%; --map-center-control-bottom: var(--vi-spacing-center); }
+
+/* COMMON: frame shared by both payment lists. */
+:root { --payment-methods-frame-width: var(--space-2); --payment-method-height: 60px; }
+
+:root { --sheet-embedded-max-height: 65%; }
+
+@media (max-height: 700px) { :root { --status-height: var(--vi-vr-blue); --header-height: var(--space-px-56); } }
+
+/* COMMON: preview switcher, separate from the product palette. */
+:root {
+  --color-variant-active: #0655ee;
+  --color-variant-inactive: var(--color-surface);
+  --color-variant-panel: var(--color-surface);
+  --color-variant-pressed: #0645c4;
+  --variant-panel-radius: var(--radius-input);
+  --variant-control-radius: var(--radius-input);
+  --variant-panel-inset: var(--space-px-3);
+  --variant-panel-width: calc(3 * var(--variant-control-height) + 2 * var(--variant-panel-inset) + 2 * var(--space-1));
+  --variant-panel-top: var(--space-5);
+  --variant-panel-left: var(--vi-spacing-auto);
+  --variant-panel-edge-gap: var(--space-4);
+  --variant-control-height: var(--icon-field-40);
+  --variant-panel-right: calc((var(--vi-layout-viewport-width) - var(--variant-panel-width)) / 2);
+}
+
+
+/* COMMON: equal square action controls in the product header. */
+:root { --product-header-action-size: var(--icon-button-size); }
+
+/* COMMON: one spacing step inside the product footer counter. */
+
+/* COMMON: compact map header, receiving control and back/close action. */
+:root { --map-screen-heading-padding: var(--space-5) var(--space-px-10); }
+
+/* COMMON: map method segment height. */
+:root { --map-method-height: var(--icon-field-40); }
+
+/* COMMON: map list proportions from user references, 1080px normalized to 400px. */
+:root {
+  --pickup-list-collapsed-height: var(--vi-layout-list-height);
+  --pickup-list-expanded-height: calc(100% - var(--space-10));
+  --pickup-list-heading-inset: var(--space-8);
+  --pickup-list-search-height: var(--vi-vr-mint);
+  --space-px-44: var(--vi-vr-mint);
+}
+
+:root { --pickup-list-locate-bottom: calc(var(--pickup-list-collapsed-height) + var(--space-8)); --pickup-store-marker-size: var(--vi-vr-purple); }
+
+:root { --pickup-store-marker-tail-bottom: calc(-1 * var(--space-2)); }
+
+/* COMMON: isolated component catalogue preview stages. */
+:root {
+  --catalogue-sheet-height: 260px;
+  --catalogue-map-height: 440px;
+  --catalogue-markers-height: 240px;
+  --catalogue-point-height: 340px;
+}
+
+/* COMMON: every TextField uses the same light gray focus surface. */
+:root {
+  --color-field-surface: var(--color-surface);
+  --color-field-focus-surface: var(--color-control);
+  --color-recipient-field-focus-surface: var(--color-line);
+}
+
+/* COMMON: expanded product search and its code-scanning tile. */
+:root {
+  --header-search-height: var(--icon-button-panel-size);
+  --header-search-icon-inset: var(--space-4);
+  --header-search-results-top: var(--vi-spacing-full);
+  --header-search-results-height: calc(var(--phone-height) - var(--status-height) - var(--header-height));
+  --header-search-actions-width: calc(3 * var(--product-header-action-size) + 2 * var(--space-4));
+  --search-tile-photo-size: var(--space-px-80);
+  --search-tile-buy-width: var(--cart-tile-action-width);
+  --motion-disclosure: 220ms;
+}
+
+/* COMMON: payment reference U2026-10-30; authored vector color adaptations. */
+:root {
+  --color-payment-recommendation-bg: rgb(var(--vi-success-light));
+  --color-payment-parts: #7065ef;
+  --color-payment-split: #22c75a;
+  --color-payment-split-accent: #f34e4c;
+  --color-payment-sbp-orange: #ee7024;
+  --color-payment-sbp-yellow: #f5b82a;
+  --color-payment-sbp-purple: #7757a7;
+  --color-payment-sbp-blue: #269ed1;
+  --color-payment-sbp-green: #188541;
+  --color-payment-sbp-lime: #75b843;
+  --color-payment-sbp-red: #d72931;
+}
+:root {/* Existing geometry/opacity exceptions, U2026-11-02. Only the current component uses; see docs/design/components.md. Exact source-scale matches are referenced at use sites. */
+  --geometry-px-320: 320px;
+  --geometry-px-58: 58px;
+  --geometry-px-106: 106px;
+  --geometry-px-96: 96px;
+  --geometry-px-76: 76px;
+  --geometry-px-132: 132px;
+  --geometry-px-335: 335px;
+  --geometry-px-310: 310px;
+  --geometry-px-18: 18px;
+  --geometry-px-13: 13px;
+  --opacity-7: 0.7;
+  --geometry-px-100: 100px;
+  --geometry-px-54: 54px;
+  --geometry-px-136: 136px;
+  --geometry-px-48: 48px;
+  --geometry-px-70: 70px;
+  --geometry-px-85: 85px;
+  --geometry-px-115: 115px;
+  --opacity-4: 0.4;
+  --geometry-px-23: 23px;
+  --geometry-px-112: 112px;
+  --motion-spin: 800ms;
+  --geometry-px-400: 400px;
+  --geometry-px-900: 900px;
+  --geometry-px-230: 230px;
+  --opacity-35: .35;
+}
+
+/* COMMON: desktop preview follows the 9:20 Android reference when there is room. */
+@media (min-width: 768px) and (display-mode: browser) {
+  :root { --phone-height: min(var(--phone-desktop-max-height), calc(100dvh - var(--space-10) * 2)); }
+}
+:root { --focus-offset-inset: calc(-1 * var(--vi-vr-peal)); --filter-press: brightness(0.93); --product-photo-transform: scale(1.13); }
+
+/* Journal text measure, explicit user decision 2026-11-07. */
+:root { --journal-text-max-width: 700px; }
+
+/* Journal content width, explicit user decision 2026-11-07. */
+:root { --journal-content-max-width: 800px; }
+
+:root { --journal-icon-lightness-step: 0.10; }
+
+/* Journal metric column, explicit user decision 2026-11-07. */
+:root { --journal-metrics-width: 200px; }
