@@ -65,10 +65,25 @@
   --shadow-card: 0 var(--vi-vr-peal) var(--vi-vr-melon) #0001, 0 0 var(--vi-vr-peal) #00000005;
   --shadow-footer: 0 -4px var(--vi-vr-red) #2026290d;
   --shadow-phone: 0 var(--vi-vr-brown) var(--vi-vr-green) #0002;
-  --phone-width: 400px;
-  --phone-height: 100dvh;
-  --phone-desktop-max-height: 889px;
-  --status-height: var(--vi-vr-mint);
+  --phone-width: 402px;
+  --phone-height: min(100dvh, var(--phone-max-height));
+  --phone-max-height: 874px;
+  /* iOS 27 status bar for iPhone 18 Pro, Figma node 250:463. */
+  --status-height: calc(var(--vi-vr-mint) + var(--space-px-10) + var(--space-4));
+  /* Continuous display corner at 402px, per https://safearea.info/iphone-16-pro. */
+  --ios-screen-radius: 62px;
+  --ios-island-width: 95px;
+  --ios-status-center-offset: 1.5px;
+  --ios-cellular-width: 20.3331px;
+  --ios-cellular-height: 15px;
+  --ios-cellular-bar-width: 3.3333px;
+  --ios-cellular-bar-1: 6.3333px;
+  --ios-cellular-bar-2: 8.67px;
+  --ios-cellular-bar-3: 11px;
+  --ios-cellular-bar-4: 13.6667px;
+  --ios-home-area-size: var(--vi-spacing-34);
+  --ios-home-indicator-width: 134px;
+  --ios-home-indicator-size: 5px;
   --header-height: var(--vi-vr-green);
   --checkout-header-bottom-trim: var(--space-2);
   --control-height: 48px;
@@ -87,6 +102,9 @@
   --motion-action: 140ms;
   --motion-content-opacity: 0.5;
   --motion-sheet: 180ms;
+  --motion-pickup-demo: 500ms;
+  --motion-pickup-demo-scroll: 1.2s;
+  --ease-pickup-demo: cubic-bezier(.3, .9, .3, 1);
   --motion-close: 160ms;
   --motion-close-from-opacity: 1;
   --motion-close-from-transform: translateY(0);
@@ -616,6 +634,11 @@
   --pickup-list-search-height: var(--vi-vr-mint);
   --space-px-44: var(--vi-vr-mint);
 }
+.variant-before.route-map,
+.legacy-map-screen {
+  /* The map starts below the status bar. Measure the sheet against the full screen. */
+  --pickup-list-expanded-height: calc((100% + var(--status-height)) * 0.9);
+}
 
 :root { --pickup-list-locate-bottom: calc(var(--pickup-list-collapsed-height) + var(--space-8)); --pickup-store-marker-size: var(--vi-vr-purple); }
 
@@ -693,7 +716,7 @@
 
 /* COMMON: desktop preview follows the 9:20 Android reference when there is room. */
 @media (min-width: 768px) and (display-mode: browser) {
-  :root { --phone-height: min(var(--phone-desktop-max-height), calc(100dvh - var(--space-10) * 2)); }
+  :root { --phone-height: min(var(--phone-max-height), calc(100dvh - var(--space-10) * 2)); }
 }
 :root { --focus-offset-inset: calc(-1 * var(--vi-vr-peal)); --filter-press: brightness(0.93); --product-photo-transform: scale(1.13); }
 
@@ -707,3 +730,9 @@
 
 /* Journal metric column, explicit user decision 2026-11-07. */
 :root { --journal-metrics-width: 200px; }
+
+/* iOS 27 clock typography, outside the app's text roles. */
+.status-bar {
+  --type-system-status: 590 17.67px / 22px -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", system-ui, sans-serif;
+  --color-system-text: #000;
+}
